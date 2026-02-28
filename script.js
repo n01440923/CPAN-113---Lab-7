@@ -40,3 +40,13 @@ focusInput.addEventListener("focus", () => {
 focusInput.addEventListener("blur", () => {
   focusMessage.textContent = "Input lost focus.";
 });
+
+// Event Delegation
+const buttonContainer = document.getElementById("buttonContainer");
+const delegationMessage = document.getElementById("delegationMessage");
+
+buttonContainer.addEventListener("click", (event) => {
+  if (event.target.tagName === "BUTTON") {
+    delegationMessage.textContent = `You clicked ${event.target.textContent}`;
+  }
+});
