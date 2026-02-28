@@ -17,3 +17,26 @@ const lastKey = document.getElementById("lastKey");
 keyInput.addEventListener("keydown", (event) => {
   lastKey.textContent = event.key;
 });
+
+// Form Events
+const myForm = document.getElementById("myForm");
+const formMessage = document.getElementById("formMessage");
+const nameInput = document.getElementById("nameInput");
+
+myForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formMessage.textContent = `Form submitted successfully. Hello, ${nameInput.value}!`;
+  myForm.reset();
+});
+
+// Focus and Blur Events
+const focusInput = document.getElementById("focusInput");
+const focusMessage = document.getElementById("focusMessage");
+
+focusInput.addEventListener("focus", () => {
+  focusMessage.textContent = "Input is focused.";
+});
+
+focusInput.addEventListener("blur", () => {
+  focusMessage.textContent = "Input lost focus.";
+});
